@@ -7,7 +7,7 @@ import { releaseTarget } from './scripts/util';
  */
 export const common: Manifest.WebExtensionManifest = {
 	manifest_version: 3,
-	name: 'Web Scrobbler',
+	name: 'Web Scrobbler (osu! bridge)',
 	default_locale: 'en',
 	description: '__MSG_extDescription__',
 	version: pkg.version,
@@ -17,20 +17,20 @@ export const common: Manifest.WebExtensionManifest = {
 
 	content_scripts: [
 		{
-			matches: ['<all_urls>'],
+			matches: ['http://127.0.0.1/*'],
 			js: ['content/main.js'],
-			all_frames: true,
+			all_frames: false,
 		},
 	],
 
 	web_accessible_resources: [
 		{
 			resources: ['connectors/*'],
-			matches: ['<all_urls>'],
+			matches: ['http://127.0.0.1/*'],
 		},
 		{
 			resources: ['icons/*'],
-			matches: ['<all_urls>'],
+			matches: ['http://127.0.0.1/*'],
 		},
 	],
 

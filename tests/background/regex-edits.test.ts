@@ -65,8 +65,8 @@ describe('Should edit Regex', () => {
 			search: fuminnikkiFixer.search,
 			replace: fuminnikkiFixer.replace,
 		});
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			processedFuminnikkiSongWithEP,
 		);
@@ -77,8 +77,8 @@ describe('Should edit Regex', () => {
 			search: epRemover.search,
 			replace: epRemover.replace,
 		});
-		const song = new Song(correctFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(correctFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(processedFuminnikkiSong);
 	});
 
@@ -91,8 +91,8 @@ describe('Should edit Regex', () => {
 			search: epRemover.search,
 			replace: epRemover.replace,
 		});
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(processedFuminnikkiSong);
 	});
 
@@ -106,8 +106,8 @@ describe('Should edit Regex', () => {
 			replace: artistNumberSuffixer(2).replace,
 		});
 
-		const song = new Song(correctFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(correctFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(song.getTrack()).to.equal('Re:start');
 		expect(song.getArtist()).to.equal('フミンニッキ2');
 		expect(song.getAlbum()).to.equal(null);
@@ -122,8 +122,8 @@ describe('Should edit Regex', () => {
 
 		const artist = randomBytes(32).toString('hex');
 		const track = randomBytes(32).toString('hex');
-		const song = new Song({ artist, track }, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song({ artist, track }, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(song.getTrack()).to.equal(track);
 		expect(song.getArtist()).to.equal(`${artist}1`);
 		expect(song.getAlbum()).to.equal(null);
@@ -140,8 +140,8 @@ describe('Should edit Regex', () => {
 			replace: epRemover.replace,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(processedFuminnikkiSong);
 		expect(getProcessedFieldsNoRegex(song)).to.deep.equal({
 			track: 'Re:start',
@@ -157,9 +157,9 @@ describe('Should edit Regex', () => {
 			replace: artistNumberSuffixer(1).replace,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
 		savedEdits.saveSongInfo(song, processedFuminnikkiSong as SavedEdit);
-		await pipeline.process(song, youtubeConnector);
+		await pipeline.process(song, bridgeConnector);
 
 		expect(getProcessedFields(song)).to.deep.equal(processedFuminnikkiSong);
 	});
@@ -178,8 +178,8 @@ describe('Should handle bulk edit flags', () => {
 			replace: fuminnikkiFixerInsensitive.replace,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			wrongProcessedFuminnikkiSong,
 		);
@@ -192,8 +192,8 @@ describe('Should handle bulk edit flags', () => {
 			isCaseInsensitive: true,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			processedFuminnikkiSongWithEP,
 		);
@@ -206,8 +206,8 @@ describe('Should handle bulk edit flags', () => {
 			isRegexDisabled: true,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			wrongProcessedFuminnikkiSong,
 		);
@@ -221,8 +221,8 @@ describe('Should handle bulk edit flags', () => {
 			isRegexDisabled: true,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			processedFuminnikkiSongWithEP,
 		);
@@ -235,8 +235,8 @@ describe('Should handle bulk edit flags', () => {
 			isGlobal: true,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			processedFuminnikkiSongWithEP,
 		);
@@ -250,8 +250,8 @@ describe('Should handle bulk edit flags', () => {
 			isRegexDisabled: true,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			processedFuminnikkiSongWithEP,
 		);
@@ -263,8 +263,8 @@ describe('Should handle bulk edit flags', () => {
 			replace: fuminGlobal.replace,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			wrongProcessedFuminnikkiSong,
 		);
@@ -277,8 +277,8 @@ describe('Should handle bulk edit flags', () => {
 			isRegexDisabled: true,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			wrongProcessedFuminnikkiSong,
 		);
@@ -291,8 +291,8 @@ describe('Should handle bulk edit flags', () => {
 			isGlobal: true,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			processedPartialFuminnikkiSong,
 		);
@@ -306,8 +306,8 @@ describe('Should handle bulk edit flags', () => {
 			isRegexDisabled: true,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			processedPartialFuminnikkiSong,
 		);
@@ -320,8 +320,8 @@ describe('Should handle bulk edit flags', () => {
 			isGlobal: true,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			wrongProcessedFuminnikkiSong,
 		);
@@ -335,8 +335,8 @@ describe('Should handle bulk edit flags', () => {
 			isRegexDisabled: true,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			wrongProcessedFuminnikkiSong,
 		);
@@ -350,8 +350,8 @@ describe('Should handle bulk edit flags', () => {
 			isCaseInsensitive: true,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			processedPartialFuminnikkiSong,
 		);
@@ -366,8 +366,8 @@ describe('Should handle bulk edit flags', () => {
 			isRegexDisabled: true,
 		});
 
-		const song = new Song(wrongFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(wrongFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			processedPartialFuminnikkiSong,
 		);
@@ -379,8 +379,8 @@ describe('Should handle bulk edit flags', () => {
 			replace: epRemover.replace,
 			isRegexDisabled: true,
 		});
-		const song = new Song(correctFuminnikkiSong, youtubeConnector);
-		await pipeline.process(song, youtubeConnector);
+		const song = new Song(correctFuminnikkiSong, bridgeConnector);
+		await pipeline.process(song, bridgeConnector);
 		expect(getProcessedFields(song)).to.deep.equal(
 			processedFuminnikkiSongWithEP,
 		);
@@ -528,4 +528,4 @@ const processedPartialFuminnikkiSong: State = {
 	albumArtist: '',
 };
 
-const youtubeConnector = getConnectorById('youtube')!;
+const bridgeConnector = getConnectorById('osu-bridge')!;

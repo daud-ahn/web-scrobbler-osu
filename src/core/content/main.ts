@@ -11,6 +11,7 @@ import { webhookListenForApproval } from './webhook';
 
 main();
 async function main() {
+	if (!document.querySelector('#playback[data-osu-bridge="1"]')) return;
 	updateTheme();
 	try {
 		if (

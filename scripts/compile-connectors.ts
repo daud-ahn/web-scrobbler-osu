@@ -15,7 +15,7 @@ function generateConnectors() {
 	return new Promise<void>((resolve, reject) => {
 		fs.ensureDirSync('build/connectorraw');
 		exec(
-			'esbuild src/connectors/*.ts --bundle --outdir=build/connectorraw --tsconfig=tsconfig.connectors.json',
+			'esbuild src/connectors/osu-bridge.ts --bundle --outdir=build/connectorraw --tsconfig=tsconfig.connectors.json',
 			(err, stdout, stderr) => {
 				if (err) {
 					colorLog(err, 'error');
