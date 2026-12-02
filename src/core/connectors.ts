@@ -23,4 +23,10 @@ export default <ConnectorMeta[]>[
 		js: 'osu-bridge.js',
 		id: 'osu-bridge',
 	},
+	{
+		label: 'ARD Sounds',
+		matches: ['*://www.ardsounds.de/*'],
+		js: 'ardsounds.js',
+		id: 'ardsounds',
+	},
 ];
